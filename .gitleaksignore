@@ -1,0 +1,10 @@
+# Build artifacts
+client/.next/**
+server/dist/**
+**/node_modules/**
+**/.turbo/**
+**/build/**
+**/dist/**
+
+# This is a public client ID for local development (not a secret)
+mobile/scripts/start-mobile.ps1:generic-api-key:16

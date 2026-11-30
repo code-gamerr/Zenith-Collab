@@ -11,6 +11,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import CreateDocumentModal from "./CreateDocumentModal";
 import ConfirmationModal from "./ConfirmationModal";
+import SearchModal from "./SearchModal";
 import { EditorContext } from "@/contexts/EditorContext";
 
 interface Document {
@@ -181,6 +182,8 @@ export default function DocumentSidebar({ currentDocId, showStats = false }: { c
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showFolderInput, setShowFolderInput] = useState(false);
   const [newFolderName, setNewFolderName] = useState("");
+  const [showSearchModal, setShowSearchModal] = useState(false);
+  const [viewMode, setViewMode] = useState<"all" | "archive">("all");
 
   const editorContext = React.useContext(EditorContext);
   const activeEditorType = editorContext?.activeEditorType;
@@ -194,11 +197,14 @@ export default function DocumentSidebar({ currentDocId, showStats = false }: { c
 
   useEffect(() => {
     fetchDocuments();
-  }, []);
+  }, [viewMode]);
 
   const fetchDocuments = async () => {
     try {
-      const res = await fetch('/api/documents/list');
+      const url = viewMode === "archive" 
+        ? '/api/documents/list?type=archive' 
+        : '/api/documents/list';
+      const res = await fetch(url);
       if (res.ok) {
         const data = await res.json();
         setDocuments(data);
@@ -376,16 +382,19 @@ export default function DocumentSidebar({ currentDocId, showStats = false }: { c
                   label: "Search",
                   icon: <Search className="text-[var(--muted)] h-4 w-4" />,
                 }}
-                onClick={() => {}} // TODO: Implement search
+                onClick={() => setShowSearchModal(true)}
                 className="ui-panel-muted text-[var(--muted)] rounded-xl hover:bg-[var(--surface-3)]"
               />
               <SidebarButton 
                 link={{
-                  label: "Archive",
+                  label: viewMode === "archive" ? "All Documents" : "Archive",
                   icon: <Archive className="text-[var(--muted)] h-5 w-5" />,
                 }}
-                onClick={() => {}} // TODO: Implement archive view
-                className="hover:bg-[var(--surface-2)] dark:hover:bg-[var(--surface-3)] text-[var(--muted)] rounded-lg"
+                onClick={() => setViewMode(viewMode === "archive" ? "all" : "archive")}
+                className={cn(
+                  "hover:bg-[var(--surface-2)] dark:hover:bg-[var(--surface-3)] text-[var(--muted)] rounded-lg",
+                  viewMode === "archive" && "bg-[var(--accent-soft)] text-[var(--accent)]"
+                )}
               />
             </div>
 
@@ -627,6 +636,9 @@ export default function DocumentSidebar({ currentDocId, showStats = false }: { c
         confirmText="Delete"
         isDangerous={true}
       />
+
+      {/* Search Modal */}
+      <SearchModal isOpen={showSearchModal} onClose={() => setShowSearchModal(false)} />
     </>
   );
 }

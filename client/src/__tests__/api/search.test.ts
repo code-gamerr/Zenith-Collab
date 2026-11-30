@@ -56,6 +56,8 @@ describe('Search API', () => {
       {
         id: 'doc1',
         title: 'Test Document',
+        content: Buffer.from(''),
+        createdAt: new Date(),
         updatedAt: new Date(),
         userId: 'user1',
         publicAccess: 'PRIVATE',
@@ -63,6 +65,7 @@ describe('Search API', () => {
         isTrash: false,
         isFavorite: false,
         type: 'TEXT',
+        deletedAt: null,
       },
     ])
 

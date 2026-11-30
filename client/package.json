@@ -48,7 +48,7 @@
     "next-auth": "^4.24.13",
     "next-themes": "^0.4.6",
     "node-cron": "^4.2.1",
-    "nodemailer": "^7.0.11",
+    "nodemailer": "^10.6.2",
     "react": "19.2.0",
     "react-big-calendar": "^1.19.4",
     "react-dom": "19.2.0",
@@ -78,5 +78,13 @@
     "typescript": "^5",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@auth/core": {
+      "nodemailer": "$nodemailer"
+    },
+    "next-auth": {
+      "nodemailer": "$nodemailer"
+    }
   }
 }

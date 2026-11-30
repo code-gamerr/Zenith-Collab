@@ -1,6 +1,7 @@
 import EditorWrapper from '@/components/EditorWrapper'
 import ShareButton from '@/components/ShareButton'
 import DeleteButton from '@/components/DeleteButton'
+import ArchiveButton from '@/components/ArchiveButton'
 import { prisma } from '@/lib/prisma'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
@@ -136,10 +137,17 @@ export default async function DocumentPage({ params }: { params: Promise<{ docum
                 />
                 
                 {isOwner && (
-                  <DeleteButton 
-                    documentId={documentId}
-                    isOwner={isOwner}
-                  />
+                  <>
+                    <ArchiveButton 
+                      documentId={documentId}
+                      isOwner={isOwner}
+                      isArchived={doc.isArchived}
+                    />
+                    <DeleteButton 
+                      documentId={documentId}
+                      isOwner={isOwner}
+                    />
+                  </>
                 )}
                 
                 <div className="h-8 w-[1px] bg-[var(--border)] mx-1" />

@@ -13,6 +13,14 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  webpack: (config) => {
+    // Fix monaco-editor import in y-monaco
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      'monaco-editor': 'monaco-editor/esm/vs/editor/editor.api.js',
+    };
+    return config;
+  },
 };
 
 export default nextConfig;

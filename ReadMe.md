@@ -21,9 +21,14 @@ A real-time collaborative workspace with multiple document types, built with Nex
   - ⏱️ **Time Tracker** - Log and monitor time spent
   - 🎯 **Goals Tracker** - Set and track personal/team goals
   - 📁 **File Manager** - Organize and manage files
+- **Document Management**:
+  - 🔍 **Search** - Quick search across all your documents
+  - 📦 **Archive** - Archive and restore documents
+  - 🗑️ **Bulk Delete** - Select and delete multiple documents at once
 - **Document Sharing** - Share documents with read/write permissions via public links
 - **GitHub OAuth** - Secure authentication with GitHub
 - **Email Notifications** - Calendar event reminders via email
+- **Secure Collaboration** - JWT-based authentication for real-time collaboration with read/write permissions
 
 ## Tech Stack
 
@@ -181,14 +186,18 @@ Callback URL: https://your-app.vercel.app/api/auth/callback/github
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/api/documents/list` | Get user's documents |
+| GET | `/api/documents/list` | Get user's documents (supports `?type=archive` or `?type=trash`) |
+| GET | `/api/documents/search` | Search documents by title (`?q=query`) |
 | POST | `/api/documents` | Create new document |
 | GET | `/api/documents/[id]` | Get document by ID |
-| PUT | `/api/documents/[id]` | Update document |
+| PATCH | `/api/documents/[id]` | Update document |
 | DELETE | `/api/documents/[id]` | Delete document |
+| PATCH | `/api/documents/[id]/archive` | Toggle document archive status |
 | POST | `/api/documents/[id]/share` | Update sharing settings |
+| POST | `/api/documents/[id]/token` | Mint collaboration JWT token |
 | POST | `/api/documents/bulk-delete` | Bulk delete documents |
 | POST | `/api/execute` | Execute code (sandbox) |
+| POST | `/api/ai/chat` | AI assistant chat (requires OPENAI_API_KEY) |
 
 ---
 
@@ -234,6 +243,33 @@ Callback URL: https://your-app.vercel.app/api/auth/callback/github
 
 ---
 
+## Development
+
+### Running Tests
+
+```bash
+cd client
+npm test
+```
+
+### CI/CD
+
+The project includes GitHub Actions workflows for:
+- Building and testing (client and server)
+- Running security scans (gitleaks, npm audit)
+- Linting
+
+---
+
+## Security
+
+- All collaboration endpoints require proper authentication and authorization
+- JWT tokens are used for WebSocket authentication with document-level permissions
+- Gitleaks is used to prevent secrets from being committed
+- Regular npm security audits are performed
+- Read/write permissions are enforced at the API and WebSocket levels
+
+---
 
 **Arnav Singh**
 
